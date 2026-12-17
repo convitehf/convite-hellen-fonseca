@@ -113,102 +113,164 @@
       transform-style: preserve-3d;
     }
 
+    .envelope-stage {
+      background: radial-gradient(ellipse at center, #14030a 0%, #2a0910 70%);
+    }
+
+    /* Papel bordô com relevo floral (blind emboss) */
+    .paper-texture {
+      background-color: #561822;
+      background-image: url("textura-bordo.jpg");
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Cada aba: wrapper com sombra real + face recortada */
     .flap {
       position: absolute;
       inset: 0;
-      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      transition: transform 1.4s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.9s ease;
       will-change: transform;
-      filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.55));
+      backface-visibility: hidden;
     }
 
-    /* Recortes triangulares das 4 abas */
-    .flap-top {
-      clip-path: polygon(0 0, 100% 0, 50% 52%);
-      transform-origin: top center;
-      z-index: 4;
+    .flap-face {
+      position: absolute;
+      inset: 0;
     }
 
-    .flap-bottom {
-      clip-path: polygon(0 100%, 100% 100%, 50% 48%);
-      transform-origin: bottom center;
-      z-index: 3;
-    }
-
-    .flap-left {
-      clip-path: polygon(0 0, 51% 50%, 0 100%);
-      transform-origin: left center;
-      z-index: 2;
-    }
-
-    .flap-right {
-      clip-path: polygon(100% 0, 49% 50%, 100% 100%);
-      transform-origin: right center;
-      z-index: 2;
-    }
-
-    /* Borda sutil de dobra nas abas */
-    .flap::after {
+    .flap-face::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(229, 207, 160, 0.08), transparent 45%, rgba(0, 0, 0, 0.28));
       pointer-events: none;
     }
 
-    /* Animação de abertura 3D */
-    .envelope-stage.is-open .flap-top {
-      transform: rotateX(115deg) translateY(-10%);
-      opacity: 0;
+    /* Abas superior e inferior (ficam por baixo, como no envelope real) */
+    .flap-top {
+      z-index: 1;
+      transform-origin: top center;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.45));
+    }
+    .flap-top .flap-face {
+      clip-path: polygon(0 0, 100% 0, 50% 49%);
+      background-position: center top;
+    }
+    .flap-top .flap-face::after {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.05) 0%, rgba(0, 0, 0, 0.35) 100%);
     }
 
-    .envelope-stage.is-open .flap-bottom {
-      transform: rotateX(-115deg) translateY(10%);
-      opacity: 0;
+    .flap-bottom {
+      z-index: 1;
+      transform-origin: bottom center;
+    }
+    .flap-bottom .flap-face {
+      clip-path: polygon(0 100%, 50% 51%, 100% 100%);
+      background-position: center bottom;
+    }
+    .flap-bottom .flap-face::after {
+      background: linear-gradient(0deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.42) 100%);
     }
 
+    /* Abas laterais (por cima, encontrando-se no centro) */
+    .flap-left {
+      z-index: 3;
+      transform-origin: left center;
+      filter: drop-shadow(8px 0 14px rgba(0, 0, 0, 0.55));
+    }
+    .flap-left .flap-face {
+      clip-path: polygon(0 0, 4% 0, 48.6% 49%, 48.6% 51%, 4% 100%, 0 100%);
+      background-position: left center;
+    }
+    .flap-left .flap-face::after {
+      background: linear-gradient(90deg, rgba(255, 220, 220, 0.07) 0%, transparent 55%, rgba(0, 0, 0, 0.18) 100%);
+    }
+
+    .flap-right {
+      z-index: 3;
+      transform-origin: right center;
+      filter: drop-shadow(-8px 0 14px rgba(0, 0, 0, 0.55));
+    }
+    .flap-right .flap-face {
+      clip-path: polygon(100% 0, 96% 0, 51.4% 49%, 51.4% 51%, 96% 100%, 100% 100%);
+      background-position: right center;
+    }
+    .flap-right .flap-face::after {
+      background: linear-gradient(270deg, rgba(0, 0, 0, 0.06) 0%, transparent 55%, rgba(0, 0, 0, 0.22) 100%);
+    }
+
+    /* Abertura: laterais abrem como portas, depois topo e base */
     .envelope-stage.is-open .flap-left {
-      transform: rotateY(-110deg) translateX(-10%);
+      transform: rotateY(-100deg);
       opacity: 0;
     }
-
     .envelope-stage.is-open .flap-right {
-      transform: rotateY(110deg) translateX(10%);
+      transform: rotateY(100deg);
       opacity: 0;
     }
+    .envelope-stage.is-open .flap-top {
+      transform: rotateX(-110deg);
+      opacity: 0;
+      transition-delay: 0.45s;
+    }
+    .envelope-stage.is-open .flap-bottom {
+      transform: rotateX(110deg);
+      opacity: 0;
+      transition-delay: 0.45s;
+    }
 
-    /* Faixa de cetim off-white texturizada */
+    /* Fita de chiffon bordô com bordas desfiadas */
     .ribbon-wrapper {
       position: absolute;
       inset: 0;
+      z-index: 10;
       display: flex;
       align-items: center;
-      justify-content: center;
-      z-index: 10;
-      transition: opacity 0.65s ease, transform 0.75s ease;
       pointer-events: none;
     }
 
-    .ribbon-band {
-      width: 100%;
-      height: 58px;
+    .ribbon-half {
+      position: relative;
+      width: 50%;
+      height: 64px;
       background:
-        repeating-linear-gradient(
-          90deg,
-          rgba(255, 255, 255, 0.14) 0px,
-          rgba(255, 255, 255, 0.14) 2px,
-          rgba(205, 195, 180, 0.16) 2px,
-          rgba(205, 195, 180, 0.16) 4px
-        ),
-        linear-gradient(180deg, #faf7f2 0%, #ede7dc 50%, #e4dccf 100%);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(160,145,125,0.35);
-      border-top: 1px dashed rgba(210, 198, 180, 0.7);
-      border-bottom: 1px dashed rgba(210, 198, 180, 0.7);
+        repeating-linear-gradient(92deg, rgba(255, 230, 230, 0.05) 0 2px, rgba(0, 0, 0, 0.05) 2px 4px),
+        linear-gradient(180deg, #8a3442 0%, #6e2532 45%, #7b2c39 70%, #5c1c27 100%);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='64' viewBox='0 0 24 64' preserveAspectRatio='none'%3E%3Cpath d='M0 3 L2 1 L4 4 L6 0 L8 3 L10 1 L12 4 L14 2 L16 0 L18 3 L20 1 L22 4 L24 2 L24 62 L22 60 L20 63 L18 61 L16 64 L14 61 L12 63 L10 60 L8 64 L6 61 L4 63 L2 60 L0 62 Z' fill='black'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='64' viewBox='0 0 24 64' preserveAspectRatio='none'%3E%3Cpath d='M0 3 L2 1 L4 4 L6 0 L8 3 L10 1 L12 4 L14 2 L16 0 L18 3 L20 1 L22 4 L24 2 L24 62 L22 60 L20 63 L18 61 L16 64 L14 61 L12 63 L10 60 L8 64 L6 61 L4 63 L2 60 L0 62 Z' fill='black'/%3E%3C/svg%3E");
+      -webkit-mask-size: 24px 100%;
+      mask-size: 24px 100%;
+      transition: transform 1s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.8s ease;
     }
 
-    .envelope-stage.is-open .ribbon-wrapper,
+    .envelope-stage.is-open .ribbon-left {
+      transform: translateX(-105%);
+      opacity: 0;
+    }
+    .envelope-stage.is-open .ribbon-right {
+      transform: translateX(105%);
+      opacity: 0;
+    }
+
+    /* Pontas soltas da fita, cruzando atrás do lacre */
+    .ribbon-tail {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 46px;
+      height: 150px;
+      background: linear-gradient(90deg, #5c1c27 0%, #8a3442 50%, #6a2230 100%);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 86% 94%, 72% 100%, 58% 93%, 44% 100%, 30% 94%, 16% 100%, 0 95%);
+      transform-origin: top center;
+    }
+    .ribbon-tail-a { transform: translate(-40%, -4px) rotate(24deg); }
+    .ribbon-tail-b { transform: translate(-60%, -4px) rotate(-30deg); height: 132px; }
+
     .envelope-stage.is-open .seal-container {
       opacity: 0;
-      transform: scale(0.88);
+      transform: scale(0.82);
       pointer-events: none;
     }
 
@@ -224,81 +286,90 @@
       transition: opacity 0.55s ease, transform 0.65s ease;
     }
 
+    /* Lacre de cera bordô com relevo H | F (mesmo tom do papel) */
     .wax-seal-btn {
       position: relative;
-      width: 122px;
-      height: 122px;
-      border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+      width: 128px;
+      height: 128px;
       border: none;
+      padding: 0;
       cursor: pointer;
-      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4efe6 42%, #e3dacb 78%, #d2c6b3 100%);
-      box-shadow:
-        0 14px 32px rgba(0, 0, 0, 0.6),
-        inset 0 3px 6px rgba(255, 255, 255, 0.95),
-        inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+      background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
-      animation: sealPulse 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: sealBreath 3s ease-in-out infinite;
     }
 
-    .wax-seal-btn::before {
-      content: "";
-      position: absolute;
-      inset: 9px;
+    .wax-seal-btn:focus-visible {
+      outline: 2px solid var(--gold-light);
+      outline-offset: 6px;
       border-radius: 50%;
-      border: 2px solid rgba(186, 173, 152, 0.65);
-      box-shadow: inset 0 2px 4px rgba(140, 125, 102, 0.35), 0 1px 1px rgba(255, 255, 255, 0.9);
     }
 
     .wax-seal-btn:hover {
-      transform: scale(1.06);
-      box-shadow:
-        0 18px 40px rgba(0, 0, 0, 0.65),
-        0 0 24px rgba(229, 207, 160, 0.4),
-        inset 0 3px 6px rgba(255, 255, 255, 0.95),
-        inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+      transform: scale(1.06) rotate(-2deg);
     }
 
     .wax-seal-btn:active {
-      transform: scale(0.97);
+      transform: scale(0.96);
+    }
+
+    .wax-blob {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Disco interno pressionado pelo carimbo */
+    .wax-stamp {
+      position: relative;
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 32%, #7e2a38 0%, #5f1b27 55%, #4a121c 100%);
+      box-shadow:
+        inset 0 4px 7px rgba(0, 0, 0, 0.55),
+        inset 0 -2px 3px rgba(255, 190, 190, 0.18),
+        0 1px 0 rgba(255, 200, 200, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .seal-monogram {
       font-family: 'Cormorant Garamond', serif;
-      font-size: 2.15rem;
+      font-size: 2.3rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #8c7b62;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 1px rgba(120, 105, 85, 0.4);
+      line-height: 1;
+      color: #7a2836;
+      text-shadow:
+        -1px -1px 0 rgba(255, 190, 190, 0.35),
+        1px 1px 1px rgba(0, 0, 0, 0.6),
+        2px 2px 3px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
-      gap: 0.2rem;
+      gap: 0.25rem;
     }
 
     .seal-divider {
       width: 1.5px;
-      height: 1.9rem;
-      background: linear-gradient(180deg, transparent, #9a886d, transparent);
-      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.8);
+      height: 2rem;
+      background: #7a2836;
+      box-shadow: -1px 0 0 rgba(255, 190, 190, 0.3), 1px 1px 1px rgba(0, 0, 0, 0.55);
     }
 
-    @keyframes sealPulse {
-      0%, 100% {
-        box-shadow:
-          0 14px 32px rgba(0, 0, 0, 0.6),
-          0 0 0 0 rgba(229, 207, 160, 0.35),
-          inset 0 3px 6px rgba(255, 255, 255, 0.95),
-          inset 0 -6px 12px rgba(155, 138, 114, 0.45);
-      }
-      50% {
-        box-shadow:
-          0 14px 32px rgba(0, 0, 0, 0.6),
-          0 0 0 14px rgba(229, 207, 160, 0),
-          inset 0 3px 6px rgba(255, 255, 255, 0.95),
-          inset 0 -6px 12px rgba(155, 138, 114, 0.45);
-      }
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .wax-seal-btn { animation: none; }
+      .flap, .ribbon-half { transition-duration: 0.01s; transition-delay: 0s !important; }
     }
 
     /* Raminhos de gipsofila (mosquitinho) */
@@ -430,15 +501,16 @@
        ========================================================= -->
   <div id="envelope-overlay" aria-label="Envelope do convite fechado">
     <div id="envelope-stage" class="envelope-stage">
-      <!-- Quatro abas triangulares do envelope bordô texturizado -->
-      <div class="flap flap-left embossed-bg"></div>
-      <div class="flap flap-right embossed-bg"></div>
-      <div class="flap flap-bottom embossed-bg"></div>
-      <div class="flap flap-top embossed-bg"></div>
+      <!-- Quatro abas do envelope bordô com relevo floral -->
+      <div class="flap flap-top"><div class="flap-face paper-texture"></div></div>
+      <div class="flap flap-bottom"><div class="flap-face paper-texture"></div></div>
+      <div class="flap flap-left"><div class="flap-face paper-texture"></div></div>
+      <div class="flap flap-right"><div class="flap-face paper-texture"></div></div>
 
-      <!-- Faixa de cetim off-white texturizada -->
-      <div class="ribbon-wrapper">
-        <div class="ribbon-band"></div>
+      <!-- Fita de chiffon bordô (abre para os lados) -->
+      <div class="ribbon-wrapper" aria-hidden="true">
+        <div class="ribbon-half ribbon-left"></div>
+        <div class="ribbon-half ribbon-right"></div>
       </div>
 
       <!-- Lacre de cera H | F com raminhos de gipsofila -->
@@ -463,11 +535,27 @@
             </g>
           </svg>
 
+          <span class="ribbon-tail ribbon-tail-a" aria-hidden="true"></span>
+          <span class="ribbon-tail ribbon-tail-b" aria-hidden="true"></span>
+
           <button id="open-envelope-btn" type="button" class="wax-seal-btn" aria-label="Toque no lacre para abrir o convite">
+            <svg class="wax-blob" viewBox="0 0 128 128" aria-hidden="true">
+              <defs>
+                <radialGradient id="waxGrad" cx="36%" cy="30%" r="75%">
+                  <stop offset="0%" stop-color="#93374a"/>
+                  <stop offset="45%" stop-color="#6c2130"/>
+                  <stop offset="100%" stop-color="#3f0f18"/>
+                </radialGradient>
+              </defs>
+              <path fill="url(#waxGrad)" d="M64 3c9 0 13 4 21 5s14 1 19 7 3 11 8 17 11 10 11 19-5 12-4 20 6 14 1 21-11 6-15 12-6 12-14 15-13-1-21 1-13 6-22 5-11-6-18-9-13-3-17-10 0-12-4-19-10-9-11-17 4-12 4-20-6-13-1-20 11-5 16-10 6-12 13-15 12 1 20-1 9-1 14-1z"/>
+              <path fill="none" stroke="rgba(255,190,190,0.18)" stroke-width="1.2" d="M40 16c-12 6-22 18-25 32"/>
+            </svg>
+            <span class="wax-stamp">
             <span class="seal-monogram">
               <span>H</span>
               <span class="seal-divider"></span>
               <span>F</span>
+            </span>
             </span>
           </button>
         </div>
@@ -773,7 +861,7 @@
         setTimeout(() => {
           overlay.classList.add('is-hidden');
           invitationContent.classList.add('is-visible');
-        }, 720);
+        }, 1500);
       });
 
       // Fecha o envelope para rever a animação
