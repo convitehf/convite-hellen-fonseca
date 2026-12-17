@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite de Formatura — Dra. Hellen Fonseca Santos</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bordo: {
+              dark: '#2c0a11',
+              DEFAULT: '#4a151e',
+              deep: '#3b0f17',
+              light: '#64202c',
+            },
+            gold: {
+              light: '#e5cfa0',
+              DEFAULT: '#c9a96e',
+              dark: '#9e7f47',
+            },
+            ivory: {
+              DEFAULT: '#f8f5f0',
+              warm: '#efe9df',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            display: ['"Playfair Display"', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bordo-deep: #3b0f17;
+      --bordo-main: #4a151e;
+      --bordo-light: #64202c;
+      --gold: #c9a96e;
+      --gold-light: #e5cfa0;
+      --ivory: #f8f5f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: #24080d;
+      color: var(--ivory);
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Padrão SVG de relevo floral (embossed) sobre fundo bordô */
+    .embossed-bg {
+      background-color: var(--bordo-deep);
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(100, 32, 44, 0.45) 0%, transparent 55%),
+        radial-gradient(circle at 80% 80%, rgba(30, 6, 10, 0.65) 0%, transparent 55%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%236f2431' stroke-width='0.9' opacity='0.48'%3E%3Cpath d='M90 18c8 14 22 18 22 32 0 10-8 16-22 16S68 60 68 50c0-14 14-18 22-32z'/%3E%3Cpath d='M90 162c8-14 22-18 22-32 0-10-8-16-22-16s-22 6-22 16c0 14 14 18 22 32z'/%3E%3Cpath d='M18 90c14-8 18-22 32-22 10 0 16 8 16 22s-6 22-16 22c-14 0-18-14-32-22z'/%3E%3Cpath d='M162 90c-14-8-18-22-32-22-10 0-16 8-16 22s6 22 16 22c14 0 18-14 32-22z'/%3E%3Ccircle cx='90' cy='90' r='12'/%3E%3Ccircle cx='90' cy='90' r='5'/%3E%3Cpath d='M32 32c12 4 18 14 16 24-10 2-20-4-24-16 2-4 4-6 8-8z'/%3E%3Cpath d='M148 32c-12 4-18 14-16 24 10 2 20-4 24-16-2-4-4-6-8-8z'/%3E%3Cpath d='M32 148c12-4 18-14 16-24-10-2-20 4-24 16 2 4 4 6 8 8z'/%3E%3Cpath d='M148 148c-12-4-18-14-16-24 10-2 20 4 24 16-2 4-4 6-8 8z'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: auto, auto, 180px 180px;
+    }
+
+    /* Overlay do envelope fechado */
+    #envelope-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #4a151e 0%, #22060b 100%);
+      perspective: 1400px;
+      transition: opacity 0.9s ease, visibility 0.9s ease;
+      overflow: hidden;
+    }
+
+    #envelope-overlay.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Container do envelope (4 abas triangulares) */
+    .envelope-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      max-width: 100%;
+      overflow: hidden;
+      transform-style: preserve-3d;
+    }
+
+    .flap {
+      position: absolute;
+      inset: 0;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      will-change: transform;
+      filter: drop-shadow(0 0 18px rgba(0, 0, 0, 0.55));
+    }
+
+    /* Recortes triangulares das 4 abas */
+    .flap-top {
+      clip-path: polygon(0 0, 100% 0, 50% 52%);
+      transform-origin: top center;
+      z-index: 4;
+    }
+
+    .flap-bottom {
+      clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+      transform-origin: bottom center;
+      z-index: 3;
+    }
+
+    .flap-left {
+      clip-path: polygon(0 0, 51% 50%, 0 100%);
+      transform-origin: left center;
+      z-index: 2;
+    }
+
+    .flap-right {
+      clip-path: polygon(100% 0, 49% 50%, 100% 100%);
+      transform-origin: right center;
+      z-index: 2;
+    }
+
+    /* Borda sutil de dobra nas abas */
+    .flap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(229, 207, 160, 0.08), transparent 45%, rgba(0, 0, 0, 0.28));
+      pointer-events: none;
+    }
+
+    /* Animação de abertura 3D */
+    .envelope-stage.is-open .flap-top {
+      transform: rotateX(115deg) translateY(-10%);
+      opacity: 0;
+    }
+
+    .envelope-stage.is-open .flap-bottom {
+      transform: rotateX(-115deg) translateY(10%);
+      opacity: 0;
+    }
+
+    .envelope-stage.is-open .flap-left {
+      transform: rotateY(-110deg) translateX(-10%);
+      opacity: 0;
+    }
+
+    .envelope-stage.is-open .flap-right {
+      transform: rotateY(110deg) translateX(10%);
+      opacity: 0;
+    }
+
+    /* Faixa de cetim off-white texturizada */
+    .ribbon-wrapper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: opacity 0.65s ease, transform 0.75s ease;
+      pointer-events: none;
+    }
+
+    .ribbon-band {
+      width: 100%;
+      height: 58px;
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 2px,
+          rgba(205, 195, 180, 0.16) 2px,
+          rgba(205, 195, 180, 0.16) 4px
+        ),
+        linear-gradient(180deg, #faf7f2 0%, #ede7dc 50%, #e4dccf 100%);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.85), inset 0 -1px 0 rgba(160,145,125,0.35);
+      border-top: 1px dashed rgba(210, 198, 180, 0.7);
+      border-bottom: 1px dashed rgba(210, 198, 180, 0.7);
+    }
+
+    .envelope-stage.is-open .ribbon-wrapper,
+    .envelope-stage.is-open .seal-container {
+      opacity: 0;
+      transform: scale(0.88);
+      pointer-events: none;
+    }
+
+    /* Lacre de cera off-white com relevo H | F */
+    .seal-container {
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.55s ease, transform 0.65s ease;
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      width: 122px;
+      height: 122px;
+      border-radius: 52% 48% 50% 50% / 48% 52% 48% 52%;
+      border: none;
+      cursor: pointer;
+      background: radial-gradient(circle at 32% 28%, #ffffff 0%, #f4efe6 42%, #e3dacb 78%, #d2c6b3 100%);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.6),
+        inset 0 3px 6px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      animation: sealPulse 2.8s ease-in-out infinite;
+    }
+
+    .wax-seal-btn::before {
+      content: "";
+      position: absolute;
+      inset: 9px;
+      border-radius: 50%;
+      border: 2px solid rgba(186, 173, 152, 0.65);
+      box-shadow: inset 0 2px 4px rgba(140, 125, 102, 0.35), 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.06);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.65),
+        0 0 24px rgba(229, 207, 160, 0.4),
+        inset 0 3px 6px rgba(255, 255, 255, 0.95),
+        inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.97);
+    }
+
+    .seal-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.15rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #8c7b62;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.95), 0 -1px 1px rgba(120, 105, 85, 0.4);
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .seal-divider {
+      width: 1.5px;
+      height: 1.9rem;
+      background: linear-gradient(180deg, transparent, #9a886d, transparent);
+      box-shadow: 1px 0 0 rgba(255, 255, 255, 0.8);
+    }
+
+    @keyframes sealPulse {
+      0%, 100% {
+        box-shadow:
+          0 14px 32px rgba(0, 0, 0, 0.6),
+          0 0 0 0 rgba(229, 207, 160, 0.35),
+          inset 0 3px 6px rgba(255, 255, 255, 0.95),
+          inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+      }
+      50% {
+        box-shadow:
+          0 14px 32px rgba(0, 0, 0, 0.6),
+          0 0 0 14px rgba(229, 207, 160, 0),
+          inset 0 3px 6px rgba(255, 255, 255, 0.95),
+          inset 0 -6px 12px rgba(155, 138, 114, 0.45);
+      }
+    }
+
+    /* Raminhos de gipsofila (mosquitinho) */
+    .gypsophila-top {
+      position: absolute;
+      top: -66px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 92px;
+      pointer-events: none;
+      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+    }
+
+    /* Conteúdo interno do convite */
+    #invitation-content {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #invitation-content.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Moldura dourada em arco para a foto */
+    .portrait-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 9999px 9999px 28px 28px;
+      background: linear-gradient(145deg, #e5cfa0 0%, #c9a96e 45%, #8f703b 100%);
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(229, 207, 160, 0.35);
+    }
+
+    .portrait-inner {
+      padding: 6px;
+      border-radius: 9999px 9999px 22px 22px;
+      background: var(--bordo-deep);
+      border: 1px solid rgba(229, 207, 160, 0.5);
+    }
+
+    .portrait-img-box {
+      width: 220px;
+      height: 290px;
+      border-radius: 9999px 9999px 18px 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #5d212b 0%, #2d0a11 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    /* Partículas douradas sutis */
+    .gold-particle {
+      position: fixed;
+      top: -10px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #f5e6c3 0%, #c9a96e 70%, transparent 100%);
+      pointer-events: none;
+      z-index: 40;
+      animation: fallDown linear forwards;
+    }
+
+    @keyframes fallDown {
+      0% {
+        transform: translateY(-10px) translateX(0) scale(0.7);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.65;
+      }
+      100% {
+        transform: translateY(105vh) translateX(30px) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* Cards de programação */
+    .event-card {
+      background: linear-gradient(160deg, rgba(74, 21, 30, 0.88) 0%, rgba(44, 10, 17, 0.94) 100%);
+      border: 1px solid rgba(201, 169, 110, 0.38);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(6px);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .event-card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(229, 207, 160, 0.72);
+    }
+
+    /* Ornamento divisor */
+    .gold-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    .gold-divider::before,
+    .gold-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 120px;
+      background: linear-gradient(90deg, transparent, #c9a96e, transparent);
+    }
+
+    /* Blocos da contagem regressiva */
+    .countdown-box {
+      background: linear-gradient(160deg, rgba(74, 21, 30, 0.72) 0%, rgba(44, 10, 17, 0.88) 100%);
+      border: 1px solid rgba(201, 169, 110, 0.42);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(229, 207, 160, 0.14);
+    }
+  </style>
+</head>
+<body class="embossed-bg antialiased selection:bg-gold/30 selection:text-ivory">
+
+  <!-- =========================================================
+       1. TELA DE ABERTURA INTERATIVA (ENVELOPE COM LACRE H | F)
+       ========================================================= -->
+  <div id="envelope-overlay" aria-label="Envelope do convite fechado">
+    <div id="envelope-stage" class="envelope-stage">
+      <!-- Quatro abas triangulares do envelope bordô texturizado -->
+      <div class="flap flap-left embossed-bg"></div>
+      <div class="flap flap-right embossed-bg"></div>
+      <div class="flap flap-bottom embossed-bg"></div>
+      <div class="flap flap-top embossed-bg"></div>
+
+      <!-- Faixa de cetim off-white texturizada -->
+      <div class="ribbon-wrapper">
+        <div class="ribbon-band"></div>
+      </div>
+
+      <!-- Lacre de cera H | F com raminhos de gipsofila -->
+      <div class="seal-container px-4 text-center">
+        <div class="relative inline-flex items-center justify-center">
+          <!-- SVG de raminhos delicados de gipsofila (mosquitinho) -->
+          <svg class="gypsophila-top" viewBox="0 0 150 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M75 88 C74 62, 62 42, 42 22" stroke="#6c5d49" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M75 88 C76 58, 86 38, 108 18" stroke="#6c5d49" stroke-width="1.3" stroke-linecap="round"/>
+            <path d="M75 88 C75 64, 72 44, 75 14" stroke="#6c5d49" stroke-width="1.2" stroke-linecap="round"/>
+            <path d="M58 46 C50 40, 42 38, 30 40" stroke="#6c5d49" stroke-width="1" stroke-linecap="round"/>
+            <path d="M92 44 C100 36, 110 34, 120 36" stroke="#6c5d49" stroke-width="1" stroke-linecap="round"/>
+            <!-- Flores brancas de gipsofila -->
+            <g fill="#fdfbf7" stroke="#dfd6c7" stroke-width="0.6">
+              <circle cx="42" cy="22" r="4.5"/><circle cx="35" cy="28" r="3.2"/><circle cx="48" cy="18" r="3"/>
+              <circle cx="30" cy="40" r="3.8"/><circle cx="37" cy="43" r="2.8"/>
+              <circle cx="75" cy="14" r="4.8"/><circle cx="67" cy="20" r="3.4"/><circle cx="83" cy="21" r="3.3"/>
+              <circle cx="74" cy="30" r="3"/>
+              <circle cx="108" cy="18" r="4.5"/><circle cx="101" cy="25" r="3.2"/><circle cx="115" cy="24" r="3"/>
+              <circle cx="120" cy="36" r="3.8"/><circle cx="112" cy="40" r="2.7"/>
+              <circle cx="56" cy="32" r="3.1"/><circle cx="94" cy="30" r="3.1"/>
+            </g>
+          </svg>
+
+          <button id="open-envelope-btn" type="button" class="wax-seal-btn" aria-label="Toque no lacre para abrir o convite">
+            <span class="seal-monogram">
+              <span>H</span>
+              <span class="seal-divider"></span>
+              <span>F</span>
+            </span>
+          </button>
+        </div>
+
+        <p class="mt-7 font-serif italic text-ivory/95 text-lg sm:text-xl tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+          Toque no lacre para abrir
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       2. CONTEÚDO INTERNO DO CONVITE
+       ========================================================= -->
+  <main id="invitation-content" class="relative min-h-screen px-4 py-10 sm:py-16 flex flex-col items-center">
+    <!-- Moldura externa do convite -->
+    <article class="relative w-full max-w-2xl rounded-3xl border border-gold/45 bg-bordo-dark/70 backdrop-blur-sm shadow-[0_30px_80px_rgba(0,0,0,0.65)] px-6 py-10 sm:px-12 sm:py-14">
+      <!-- Borda interna fina -->
+      <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-gold/25"></div>
+
+      <!-- Cabeçalho -->
+      <header class="relative z-10 text-center">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.34em] text-gold-light font-medium">
+          Convite de Formatura
+        </p>
+
+        <h1 class="mt-3 font-script text-5xl sm:text-6xl text-gold-light leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+          Dra. Hellen Fonseca Santos
+        </h1>
+
+        <p class="mt-2 font-serif uppercase tracking-[0.26em] text-sm sm:text-base text-ivory/90 font-semibold">
+          Formatura de Odontologia
+        </p>
+
+        <div class="gold-divider my-6">
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2l2.2 6.8L21 12l-6.8 3.2L12 22l-2.2-6.8L3 12l6.8-3.2L12 2z"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- Moldura da Foto -->
+      <section class="relative z-10 flex flex-col items-center my-8">
+        <div class="portrait-frame">
+          <div class="portrait-inner">
+            <div class="portrait-img-box">
+              <!-- Para usar a foto real dela, substitua src="foto-hellen.jpg" pelo caminho da imagem -->
+              <img
+                src="foto-hellen.jpg"
+                alt="Dra. Hellen Fonseca Santos"
+                class="w-full h-full object-cover object-top"
+                onerror="this.style.display='none'; document.getElementById('photo-fallback').style.display='flex';"
+              />
+              <!-- Placeholder elegante exibido caso foto-hellen.jpg não seja encontrada -->
+              <div id="photo-fallback" style="display: none;" class="w-full h-full flex-col items-center justify-center text-center px-4">
+                <span class="font-serif text-5xl text-gold-light/90 tracking-widest">H | F</span>
+                <span class="mt-3 text-[10px] uppercase tracking-[0.22em] text-ivory/65">
+                  Substitua por<br/><strong class="text-gold-light">foto-hellen.jpg</strong>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Frase Bíblica -->
+      <section class="relative z-10 max-w-lg mx-auto text-center my-9 px-2">
+        <span class="block font-serif text-5xl leading-none text-gold/60 select-none">“</span>
+        <blockquote class="-mt-4 font-serif italic text-lg sm:text-xl text-ivory/95 leading-relaxed">
+          Para que todos vejam, e saibam, e considerem, e juntamente entendam que a mão do Senhor fez isso, e o Senhor de Israel o criou.
+        </blockquote>
+        <p class="mt-3 font-sans text-xs uppercase tracking-[0.28em] text-gold-light font-semibold">
+          Isaías 41:20
+        </p>
+      </section>
+
+      <!-- Contagem Regressiva -->
+      <section id="countdown-section" class="relative z-10 my-9 text-center" aria-label="Contagem regressiva para o grande dia">
+        <p class="font-serif italic text-base sm:text-lg text-gold-light/95 tracking-wide mb-4">
+          Para o grande dia
+        </p>
+
+        <div class="grid grid-cols-4 gap-2.5 sm:gap-4 max-w-md mx-auto">
+          <div class="countdown-box rounded-2xl py-3.5 sm:py-4 px-2">
+            <span id="cd-days" class="block font-display text-2xl sm:text-3xl font-semibold text-gold-light leading-none tabular-nums">00</span>
+            <span class="mt-2 block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ivory/75">Dias</span>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 sm:py-4 px-2">
+            <span id="cd-hours" class="block font-display text-2xl sm:text-3xl font-semibold text-gold-light leading-none tabular-nums">00</span>
+            <span class="mt-2 block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ivory/75">Horas</span>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 sm:py-4 px-2">
+            <span id="cd-minutes" class="block font-display text-2xl sm:text-3xl font-semibold text-gold-light leading-none tabular-nums">00</span>
+            <span class="mt-2 block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ivory/75">Min</span>
+          </div>
+          <div class="countdown-box rounded-2xl py-3.5 sm:py-4 px-2">
+            <span id="cd-seconds" class="block font-display text-2xl sm:text-3xl font-semibold text-gold-light leading-none tabular-nums">00</span>
+            <span class="mt-2 block text-[9px] sm:text-[10px] uppercase tracking-[0.2em] text-ivory/75">Seg</span>
+          </div>
+        </div>
+        <p id="cd-finished" class="hidden mt-4 font-serif italic text-base text-gold-light">
+          O grande dia chegou!
+        </p>
+      </section>
+
+      <div class="gold-divider my-9">
+        <span class="font-serif text-xs uppercase tracking-[0.3em] text-gold-light">Programação</span>
+      </div>
+
+      <!-- Programação (3 Cards) -->
+      <section class="relative z-10 grid grid-cols-1 gap-6 my-8">
+
+        <!-- 1. Missa em Ação de Graças -->
+        <div class="event-card rounded-2xl p-6 sm:p-7 text-center">
+          <div class="mx-auto w-11 h-11 rounded-full border border-gold/50 bg-bordo-deep/90 flex items-center justify-center text-gold-light mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18M7 8h10"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-gold-light font-semibold tracking-wide">
+            Missa em Ação de Graças
+          </h2>
+          <p class="mt-3 text-sm sm:text-base font-medium text-ivory">
+            28/01/2027 &nbsp;•&nbsp; 19:00h
+          </p>
+          <p class="mt-2 font-serif text-lg text-ivory/95">
+            Catedral do Sagrado Coração de Jesus Cristo Rei
+          </p>
+          <p class="mt-1 text-xs sm:text-sm text-ivory/75 leading-relaxed">
+            Praça Dom Malan, 2317, Centro — Petrolina - PE
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Catedral+do+Sagrado+Cora%C3%A7%C3%A3o+de+Jesus+Cristo+Rei+Pra%C3%A7a+Dom+Malan+2317+Petrolina+PE"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 hover:bg-gold hover:text-bordo-dark px-5 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-gold-light transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            Ver no Mapa
+          </a>
+        </div>
+
+        <!-- 2. Colação de Grau -->
+        <div class="event-card rounded-2xl p-6 sm:p-7 text-center">
+          <div class="mx-auto w-11 h-11 rounded-full border border-gold/50 bg-bordo-deep/90 flex items-center justify-center text-gold-light mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l10 5-10 5L2 8l10-5z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 10.5V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-gold-light font-semibold tracking-wide">
+            Colação de Grau
+          </h2>
+          <p class="mt-3 text-sm sm:text-base font-medium text-ivory">
+            29/01/2027 &nbsp;•&nbsp; 20:00h
+          </p>
+          <p class="mt-2 font-serif text-lg text-ivory/95">
+            Univasf - Juazeiro
+          </p>
+          <p class="mt-1 text-xs sm:text-sm text-ivory/75 leading-relaxed">
+            Av. Antônio Carlos Magalhães, 510, Santo Antônio (Country Club) — Juazeiro - BA
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Univasf+Av+Ant%C3%B4nio+Carlos+Magalh%C3%A3es+510+Santo+Ant%C3%B4nio+Juazeiro+BA"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 hover:bg-gold hover:text-bordo-dark px-5 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-gold-light transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            Ver no Mapa
+          </a>
+        </div>
+
+        <!-- 3. Baile de Formatura -->
+        <div class="event-card rounded-2xl p-6 sm:p-7 text-center">
+          <div class="mx-auto w-11 h-11 rounded-full border border-gold/50 bg-bordo-deep/90 flex items-center justify-center text-gold-light mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 21h8M12 15v6M7 3h10l-1 7a4 4 0 01-8 0L7 3z"/>
+            </svg>
+          </div>
+          <h2 class="font-display text-xl sm:text-2xl text-gold-light font-semibold tracking-wide">
+            Baile de Formatura
+          </h2>
+          <p class="mt-3 text-sm sm:text-base font-medium text-ivory">
+            30/01/2027 &nbsp;•&nbsp; 23:00h
+          </p>
+          <p class="mt-2 font-serif text-lg text-ivory/95">
+            Casa Célébrer
+          </p>
+          <p class="mt-1 text-xs sm:text-sm text-ivory/75 leading-relaxed">
+            Rua da Liberdade, nº 190, divisa entre os bairros Jardim Vitória / Nossa Senhora das Grotas — Juazeiro - BA (CEP 48900-694)
+          </p>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Casa+C%C3%A9l%C3%A9brer+Rua+da+Liberdade+190+Juazeiro+BA+48900-694"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-5 inline-flex items-center gap-2 rounded-full border border-gold/60 bg-gold/10 hover:bg-gold hover:text-bordo-dark px-5 py-2.5 text-xs uppercase tracking-[0.2em] font-medium text-gold-light transition-colors"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.3-6-10a6 6 0 1112 0c0 4.7-6 10-6 10z"/>
+              <circle cx="12" cy="11" r="2.2"/>
+            </svg>
+            Ver no Mapa
+          </a>
+        </div>
+      </section>
+
+      <!-- Confirmação de Presença (RSVP) via WhatsApp -->
+      <section class="relative z-10 mt-10 rounded-2xl border border-gold/40 bg-bordo-deep/80 p-6 sm:p-8 text-center">
+        <h2 class="font-display text-xl sm:text-2xl text-gold-light font-semibold tracking-wide">
+          Confirmação de Presença
+        </h2>
+        <p class="mt-2 text-xs uppercase tracking-[0.2em] text-gold-light/90 font-medium">
+          Convite individual e intransferível
+        </p>
+
+        <form id="rsvp-form" class="mt-5 max-w-md mx-auto space-y-4">
+          <div class="text-left">
+            <label for="guest-name" class="block text-xs uppercase tracking-[0.18em] text-ivory/80 mb-2">
+              Seu nome completo
+            </label>
+            <input
+              id="guest-name"
+              type="text"
+              required
+              placeholder="Digite seu nome completo"
+              class="w-full rounded-xl border border-gold/45 bg-bordo-dark/80 px-4 py-3 text-sm text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-light focus:ring-1 focus:ring-gold-light transition"
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-bordo-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 shadow-lg hover:brightness-110 transition"
+          >
+            Confirmar Presença pelo WhatsApp
+          </button>
+
+          <p id="rsvp-error" class="hidden text-xs text-gold-light italic">
+            Por favor, informe seu nome completo para confirmar.
+          </p>
+        </form>
+      </section>
+
+      <!-- Rodapé -->
+      <footer class="relative z-10 mt-10 pt-6 border-t border-gold/25 text-center">
+        <div class="font-serif text-2xl tracking-[0.22em] text-gold-light/90">
+          H <span class="text-gold/60">|</span> F
+        </div>
+
+        <button
+          id="close-envelope-btn"
+          type="button"
+          class="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-[0.2em] text-ivory/80 hover:text-gold-light hover:border-gold transition-colors"
+        >
+          Fechar Envelope
+        </button>
+      </footer>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      const overlay = document.getElementById('envelope-overlay');
+      const stage = document.getElementById('envelope-stage');
+      const openBtn = document.getElementById('open-envelope-btn');
+      const closeBtn = document.getElementById('close-envelope-btn');
+      const invitationContent = document.getElementById('invitation-content');
+      const rsvpForm = document.getElementById('rsvp-form');
+      const guestNameInput = document.getElementById('guest-name');
+      const rsvpError = document.getElementById('rsvp-error');
+
+      // Cria partículas douradas sutis ao abrir o envelope
+      function spawnGoldParticles() {
+        const count = 26;
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('span');
+          particle.className = 'gold-particle';
+          const size = Math.random() * 5 + 3;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${Math.random() * 100}vw`;
+          particle.style.animationDuration = `${Math.random() * 2.8 + 2.6}s`;
+          particle.style.animationDelay = `${Math.random() * 0.7}s`;
+          document.body.appendChild(particle);
+
+          setTimeout(() => {
+            particle.remove();
+          }, 6200);
+        }
+      }
+
+      // Abre o envelope
+      openBtn.addEventListener('click', () => {
+        stage.classList.add('is-open');
+        spawnGoldParticles();
+
+        setTimeout(() => {
+          overlay.classList.add('is-hidden');
+          invitationContent.classList.add('is-visible');
+        }, 720);
+      });
+
+      // Fecha o envelope para rever a animação
+      closeBtn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        invitationContent.classList.remove('is-visible');
+        overlay.classList.remove('is-hidden');
+
+        setTimeout(() => {
+          stage.classList.remove('is-open');
+        }, 120);
+      });
+
+      // Confirmação individual via WhatsApp
+      rsvpForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = guestNameInput.value.trim();
+
+        if (!name) {
+          rsvpError.classList.remove('hidden');
+          guestNameInput.focus();
+          return;
+        }
+
+        rsvpError.classList.add('hidden');
+
+        const message = `Olá, Dra. Hellen! Confirmo minha presença individual na sua Formatura de Odontologia. Nome: ${name}.`;
+        const whatsappUrl = `https://wa.me/558981213830?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+      });
+
+      // Contagem regressiva em tempo real para a Missa (28/01/2027 às 19:00 -03:00)
+      const targetDate = new Date('2027-01-28T19:00:00-03:00').getTime();
+      const daysEl = document.getElementById('cd-days');
+      const hoursEl = document.getElementById('cd-hours');
+      const minutesEl = document.getElementById('cd-minutes');
+      const secondsEl = document.getElementById('cd-seconds');
+      const finishedEl = document.getElementById('cd-finished');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = targetDate - now;
+
+        if (diff <= 0) {
+          daysEl.textContent = '00';
+          hoursEl.textContent = '00';
+          minutesEl.textContent = '00';
+          secondsEl.textContent = '00';
+          finishedEl.classList.remove('hidden');
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / (1000 * 60)) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        daysEl.textContent = String(days).padStart(2, '0');
+        hoursEl.textContent = String(hours).padStart(2, '0');
+        minutesEl.textContent = String(minutes).padStart(2, '0');
+        secondsEl.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+    })();
+  </script>
+</body>
+</html>
