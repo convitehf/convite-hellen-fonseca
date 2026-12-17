@@ -340,26 +340,51 @@
       justify-content: center;
     }
 
+    /* Anel dourado gravado ao redor do monograma */
+    .wax-stamp::before,
+    .wax-stamp::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .wax-stamp::before {
+      inset: 5px;
+      border: 1.5px solid transparent;
+      background: linear-gradient(135deg, #f6e7bd, #c9a96e 35%, #8a6830 60%, #ead39c 85%, #b8904f) border-box;
+      -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor;
+      mask: linear-gradient(#000 0 0) padding-box exclude, linear-gradient(#000 0 0);
+      filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.55));
+    }
+    .wax-stamp::after {
+      inset: 10px;
+      border: 1px dotted rgba(229, 207, 160, 0.55);
+    }
+
     .seal-monogram {
+      position: relative;
       font-family: 'Cormorant Garamond', serif;
       font-size: 2.3rem;
       font-weight: 600;
       line-height: 1;
-      color: #7a2836;
-      text-shadow:
-        -1px -1px 0 rgba(255, 190, 190, 0.35),
-        1px 1px 1px rgba(0, 0, 0, 0.6),
-        2px 2px 3px rgba(0, 0, 0, 0.35);
       display: flex;
       align-items: center;
       gap: 0.25rem;
+      filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.55)) drop-shadow(0 -0.5px 0 rgba(255, 240, 200, 0.35));
+    }
+
+    .seal-monogram > span:not(.seal-divider) {
+      background: linear-gradient(160deg, #fbefc9 0%, #e3c47f 30%, #a8803e 55%, #f0d99e 75%, #b48c48 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
     }
 
     .seal-divider {
       width: 1.5px;
       height: 2rem;
-      background: #7a2836;
-      box-shadow: -1px 0 0 rgba(255, 190, 190, 0.3), 1px 1px 1px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(180deg, #f6e7bd, #c9a96e 50%, #8a6830);
     }
 
     @keyframes sealBreath {
@@ -424,48 +449,180 @@
       position: relative;
     }
 
-    /* Partículas douradas sutis */
-    .gold-particle {
+    /* Fundo da página: mesmo papel em relevo da capa, escurecido */
+    .page-paper::before {
+      content: "";
       position: fixed;
-      top: -10px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #f5e6c3 0%, #c9a96e 70%, transparent 100%);
+      inset: 0;
+      z-index: -1;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(36, 8, 13, 0.35) 0%, rgba(18, 3, 6, 0.82) 100%),
+        url("textura-bordo.jpg") center / 520px auto repeat;
+    }
+
+    /* Folha principal do convite em papel bordô com relevo */
+    .invite-sheet {
+      background:
+        linear-gradient(180deg, rgba(58, 14, 22, 0.25) 0%, rgba(30, 6, 11, 0.45) 100%),
+        url("textura-bordo.jpg") center top / 640px auto repeat;
+      border-radius: 6px;
+      box-shadow:
+        0 40px 90px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(201, 169, 110, 0.55),
+        0 0 0 6px rgba(42, 9, 15, 0.9),
+        0 0 0 7px rgba(201, 169, 110, 0.35);
+    }
+
+    /* Molduras douradas internas (filete duplo) */
+    .sheet-rule {
+      position: absolute;
       pointer-events: none;
-      z-index: 40;
-      animation: fallDown linear forwards;
+      border: 1px solid rgba(201, 169, 110, 0.6);
+      border-radius: 3px;
+    }
+    .sheet-rule-outer { inset: 14px; }
+    .sheet-rule-inner { inset: 20px; border-color: rgba(201, 169, 110, 0.25); }
+
+    /* Cantoneiras douradas */
+    .corner {
+      position: absolute;
+      width: 64px;
+      height: 64px;
+      pointer-events: none;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f6e7bd'/%3E%3Cstop offset='.5' stop-color='%23c9a96e'/%3E%3Cstop offset='1' stop-color='%238a6830'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cg stroke='url(%23g)' stroke-linecap='round'%3E%3Cpath d='M4 52V12a8 8 0 0 1 8-8h40' stroke-width='1.3'/%3E%3Cpath d='M10 40V18a8 8 0 0 1 8-8h22' stroke-width='.7'/%3E%3Cpath d='M18 18c6 1 10 5 11 11M18 18c1 6 5 10 11 11' stroke-width='.8'/%3E%3C/g%3E%3Cg fill='%23d9bd82'%3E%3Ccircle cx='52' cy='4' r='1.6'/%3E%3Ccircle cx='4' cy='52' r='1.6'/%3E%3Ccircle cx='18' cy='18' r='2'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+    }
+    .corner-tl { top: 8px; left: 8px; }
+    .corner-tr { top: 8px; right: 8px; transform: scaleX(-1); }
+    .corner-bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+    .corner-br { bottom: 8px; right: 8px; transform: scale(-1, -1); }
+
+    /* Texto em folha de ouro */
+    .gold-foil {
+      background: linear-gradient(170deg, #f8ebc4 0%, #e2c27c 28%, #b08a45 52%, #f1dba3 72%, #c19a58 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.45));
     }
 
-    @keyframes fallDown {
-      0% {
-        transform: translateY(-10px) translateX(0) scale(0.7);
-        opacity: 0;
-      }
-      15% {
-        opacity: 0.9;
-      }
-      85% {
-        opacity: 0.65;
-      }
-      100% {
-        transform: translateY(105vh) translateX(30px) scale(1.1);
-        opacity: 0;
-      }
-    }
-
-    /* Cards de programação */
+    /* Cards de programação: cartões de papel com filete dourado */
     .event-card {
-      background: linear-gradient(160deg, rgba(74, 21, 30, 0.88) 0%, rgba(44, 10, 17, 0.94) 100%);
-      border: 1px solid rgba(201, 169, 110, 0.38);
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4);
-      backdrop-filter: blur(6px);
-      transition: transform 0.3s ease, border-color 0.3s ease;
+      position: relative;
+      background:
+        linear-gradient(160deg, rgba(70, 18, 27, 0.55) 0%, rgba(28, 5, 10, 0.72) 100%),
+        url("textura-bordo.jpg") center / 480px auto repeat;
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(229, 207, 160, 0.12);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    }
+    .event-card::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(201, 169, 110, 0.22);
+      border-radius: 2px;
+      pointer-events: none;
     }
 
     .event-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(229, 207, 160, 0.72);
+      box-shadow: 0 26px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(229, 207, 160, 0.18);
+    }
+
+    /* Medalhão dourado dos ícones */
+    .gold-medallion {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 1.1rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ecd7a2;
+      background:
+        radial-gradient(circle at 35% 30%, #6a2231 0%, #3a0d16 100%) padding-box,
+        linear-gradient(135deg, #f6e7bd, #c9a96e 40%, #8a6830 70%, #e7cf96) border-box;
+      border: 1.5px solid transparent;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Botões com contorno dourado */
+    .btn-gold-outline {
+      border: 1px solid rgba(201, 169, 110, 0.7);
+      background: rgba(20, 4, 8, 0.35);
+      color: #ecd7a2;
+      transition: background 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+    .btn-gold-outline:hover {
+      background: linear-gradient(135deg, #f1dca6, #c9a96e 55%, #a98443);
+      color: #2c0a11;
+      border-color: transparent;
+    }
+
+    .btn-gold-solid {
+      background: linear-gradient(135deg, #f4e2b0 0%, #d6b778 35%, #a98443 70%, #e6cd92 100%);
+      color: #2c0a11;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 245, 215, 0.6);
+      transition: filter 0.3s ease, transform 0.3s ease;
+    }
+    .btn-gold-solid:hover { filter: brightness(1.08); transform: translateY(-1px); }
+
+    .gold-input {
+      background: rgba(20, 4, 8, 0.55);
+      border: 1px solid rgba(201, 169, 110, 0.5);
+      border-radius: 3px;
+    }
+    .gold-input:focus {
+      outline: none;
+      border-color: #e5cfa0;
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.18);
+    }
+
+    /* Opções de presença */
+    .attend-option {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      padding: 0.8rem 1rem;
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      border-radius: 3px;
+      background: rgba(20, 4, 8, 0.4);
+      cursor: pointer;
+      transition: border-color 0.25s ease, background 0.25s ease;
+    }
+    .attend-option:hover { border-color: rgba(229, 207, 160, 0.7); }
+    .attend-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .attend-mark {
+      flex-shrink: 0;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid #c9a96e;
+      display: grid;
+      place-items: center;
+    }
+    .attend-mark::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f5e6c3, #c9a96e 55%, #8a6a35);
+      transform: scale(0);
+      transition: transform 0.2s ease;
+    }
+    .attend-option:has(input:checked) {
+      border-color: #e5cfa0;
+      background: rgba(201, 169, 110, 0.1);
+    }
+    .attend-option:has(input:checked) .attend-mark::after { transform: scale(1); }
+    .attend-option:has(input:focus-visible) {
+      box-shadow: 0 0 0 3px rgba(201, 169, 110, 0.25);
     }
 
     /* Ornamento divisor */
@@ -488,13 +645,25 @@
 
     /* Blocos da contagem regressiva */
     .countdown-box {
-      background: linear-gradient(160deg, rgba(74, 21, 30, 0.72) 0%, rgba(44, 10, 17, 0.88) 100%);
-      border: 1px solid rgba(201, 169, 110, 0.42);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(229, 207, 160, 0.14);
+      position: relative;
+      background:
+        linear-gradient(160deg, rgba(70, 18, 27, 0.5) 0%, rgba(28, 5, 10, 0.75) 100%),
+        url("textura-bordo.jpg") center / 360px auto repeat;
+      border: 1px solid rgba(201, 169, 110, 0.55);
+      border-radius: 4px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(229, 207, 160, 0.14);
+    }
+    .countdown-box::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(201, 169, 110, 0.2);
+      border-radius: 2px;
+      pointer-events: none;
     }
   </style>
 </head>
-<body class="embossed-bg antialiased selection:bg-gold/30 selection:text-ivory">
+<body class="page-paper antialiased selection:bg-gold/30 selection:text-ivory">
 
   <!-- =========================================================
        1. TELA DE ABERTURA INTERATIVA (ENVELOPE COM LACRE H | F)
@@ -560,7 +729,7 @@
           </button>
         </div>
 
-        <p class="mt-7 font-serif italic text-ivory/95 text-lg sm:text-xl tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+        <p class="mt-7 font-serif italic text-gold-light text-lg sm:text-xl tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
           Toque no lacre para abrir
         </p>
       </div>
@@ -572,9 +741,14 @@
        ========================================================= -->
   <main id="invitation-content" class="relative min-h-screen px-4 py-10 sm:py-16 flex flex-col items-center">
     <!-- Moldura externa do convite -->
-    <article class="relative w-full max-w-2xl rounded-3xl border border-gold/45 bg-bordo-dark/70 backdrop-blur-sm shadow-[0_30px_80px_rgba(0,0,0,0.65)] px-6 py-10 sm:px-12 sm:py-14">
-      <!-- Borda interna fina -->
-      <div class="pointer-events-none absolute inset-3 sm:inset-4 rounded-2xl border border-gold/25"></div>
+    <article class="invite-sheet relative w-full max-w-2xl px-7 py-14 sm:px-14 sm:py-16">
+      <!-- Filetes e cantoneiras douradas -->
+      <div class="sheet-rule sheet-rule-outer" aria-hidden="true"></div>
+      <div class="sheet-rule sheet-rule-inner" aria-hidden="true"></div>
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
 
       <!-- Cabeçalho -->
       <header class="relative z-10 text-center">
@@ -582,7 +756,7 @@
           Convite de Formatura
         </p>
 
-        <h1 class="mt-3 font-script text-5xl sm:text-6xl text-gold-light leading-tight drop-shadow-[0_2px_10px_rgba(0,0,0,0.5)]">
+        <h1 class="gold-foil mt-4 font-script text-5xl sm:text-6xl leading-tight text-balance px-2">
           Dra. Hellen Fonseca Santos
         </h1>
 
@@ -770,8 +944,8 @@
       </section>
 
       <!-- Confirmação de Presença (RSVP) via WhatsApp -->
-      <section class="relative z-10 mt-10 rounded-2xl border border-gold/40 bg-bordo-deep/80 p-6 sm:p-8 text-center">
-        <h2 class="font-display text-xl sm:text-2xl text-gold-light font-semibold tracking-wide">
+      <section class="event-card relative z-10 mt-10 p-7 sm:p-9 text-center">
+        <h2 class="gold-foil font-display text-xl sm:text-2xl font-semibold tracking-wide">
           Confirmação de Presença
         </h2>
         <p class="mt-2 text-xs uppercase tracking-[0.2em] text-gold-light/90 font-medium">
@@ -788,13 +962,41 @@
               type="text"
               required
               placeholder="Digite seu nome completo"
-              class="w-full rounded-xl border border-gold/45 bg-bordo-dark/80 px-4 py-3 text-sm text-ivory placeholder-ivory/40 focus:outline-none focus:border-gold-light focus:ring-1 focus:ring-gold-light transition"
+              class="gold-input w-full px-4 py-3 text-sm text-ivory placeholder-ivory/40 transition"
             />
           </div>
 
+          <fieldset class="text-left">
+            <legend class="block text-xs uppercase tracking-[0.18em] text-ivory/80 mb-2">
+              Em quais momentos estará presente?
+            </legend>
+            <div class="flex flex-col gap-2">
+              <label class="attend-option relative">
+                <input type="radio" name="attendance" value="todos" required />
+                <span class="attend-mark" aria-hidden="true"></span>
+                <span class="font-serif text-base text-ivory">Vou a todos os momentos</span>
+              </label>
+              <label class="attend-option relative">
+                <input type="radio" name="attendance" value="missa-colacao" />
+                <span class="attend-mark" aria-hidden="true"></span>
+                <span class="font-serif text-base text-ivory">Vou à Missa e à Colação de Grau</span>
+              </label>
+              <label class="attend-option relative">
+                <input type="radio" name="attendance" value="baile" />
+                <span class="attend-mark" aria-hidden="true"></span>
+                <span class="font-serif text-base text-ivory">Só vou ao Baile</span>
+              </label>
+              <label class="attend-option relative">
+                <input type="radio" name="attendance" value="ausente" />
+                <span class="attend-mark" aria-hidden="true"></span>
+                <span class="font-serif text-base text-ivory">Infelizmente não poderei comparecer</span>
+              </label>
+            </div>
+          </fieldset>
+
           <button
             type="submit"
-            class="w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-gold-dark via-gold to-gold-light text-bordo-dark font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-6 py-3.5 shadow-lg hover:brightness-110 transition"
+            class="btn-gold-solid w-full inline-flex items-center justify-center gap-2 rounded-sm font-semibold text-xs sm:text-sm uppercase tracking-[0.18em] px-6 py-4"
           >
             Confirmar Presença pelo WhatsApp
           </button>
@@ -807,14 +1009,14 @@
 
       <!-- Rodapé -->
       <footer class="relative z-10 mt-10 pt-6 border-t border-gold/25 text-center">
-        <div class="font-serif text-2xl tracking-[0.22em] text-gold-light/90">
-          H <span class="text-gold/60">|</span> F
+        <div class="gold-foil font-serif text-3xl font-semibold tracking-[0.22em]">
+          H | F
         </div>
 
         <button
           id="close-envelope-btn"
           type="button"
-          class="mt-4 inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2 text-[11px] uppercase tracking-[0.2em] text-ivory/80 hover:text-gold-light hover:border-gold transition-colors"
+          class="btn-gold-outline mt-5 inline-flex items-center gap-2 rounded-sm px-6 py-2.5 text-[11px] uppercase tracking-[0.22em]"
         >
           Fechar Envelope
         </button>
@@ -833,30 +1035,9 @@
       const guestNameInput = document.getElementById('guest-name');
       const rsvpError = document.getElementById('rsvp-error');
 
-      // Cria partículas douradas sutis ao abrir o envelope
-      function spawnGoldParticles() {
-        const count = 26;
-        for (let i = 0; i < count; i++) {
-          const particle = document.createElement('span');
-          particle.className = 'gold-particle';
-          const size = Math.random() * 5 + 3;
-          particle.style.width = `${size}px`;
-          particle.style.height = `${size}px`;
-          particle.style.left = `${Math.random() * 100}vw`;
-          particle.style.animationDuration = `${Math.random() * 2.8 + 2.6}s`;
-          particle.style.animationDelay = `${Math.random() * 0.7}s`;
-          document.body.appendChild(particle);
-
-          setTimeout(() => {
-            particle.remove();
-          }, 6200);
-        }
-      }
-
       // Abre o envelope
       openBtn.addEventListener('click', () => {
         stage.classList.add('is-open');
-        spawnGoldParticles();
 
         setTimeout(() => {
           overlay.classList.add('is-hidden');
@@ -879,16 +1060,26 @@
       rsvpForm.addEventListener('submit', (event) => {
         event.preventDefault();
         const name = guestNameInput.value.trim();
+        const attendance = rsvpForm.querySelector('input[name="attendance"]:checked');
 
-        if (!name) {
+        if (!name || !attendance) {
+          rsvpError.textContent = !name
+            ? 'Por favor, informe seu nome completo para confirmar.'
+            : 'Por favor, escolha em quais momentos estará presente.';
           rsvpError.classList.remove('hidden');
-          guestNameInput.focus();
+          (!name ? guestNameInput : rsvpForm.querySelector('input[name="attendance"]')).focus();
           return;
         }
 
         rsvpError.classList.add('hidden');
 
-        const message = `Olá, Dra. Hellen! Confirmo minha presença individual na sua Formatura de Odontologia. Nome: ${name}.`;
+        const messages = {
+          'todos': `Olá, Dra. Hellen! Confirmo minha presença em todos os momentos da sua Formatura de Odontologia: Missa, Colação de Grau e Baile. Nome: ${name}.`,
+          'missa-colacao': `Olá, Dra. Hellen! Confirmo minha presença na Missa em Ação de Graças e na Colação de Grau da sua Formatura de Odontologia. Nome: ${name}.`,
+          'baile': `Olá, Dra. Hellen! Confirmo minha presença no Baile da sua Formatura de Odontologia. Nome: ${name}.`,
+          'ausente': `Olá, Dra. Hellen! Agradeço muito o convite, mas infelizmente não poderei comparecer à sua Formatura de Odontologia. Desejo muito sucesso! Nome: ${name}.`,
+        };
+        const message = messages[attendance.value];
         const whatsappUrl = `https://wa.me/558981213830?text=${encodeURIComponent(message)}`;
         window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
       });
