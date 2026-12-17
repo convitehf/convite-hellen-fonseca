@@ -232,17 +232,16 @@
     .ribbon-half {
       position: relative;
       width: 50%;
-      height: 64px;
-      background:
-        repeating-linear-gradient(92deg, rgba(255, 230, 230, 0.05) 0 2px, rgba(0, 0, 0, 0.05) 2px 4px),
-        linear-gradient(180deg, #8a3442 0%, #6e2532 45%, #7b2c39 70%, #5c1c27 100%);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.5);
-      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='64' viewBox='0 0 24 64' preserveAspectRatio='none'%3E%3Cpath d='M0 3 L2 1 L4 4 L6 0 L8 3 L10 1 L12 4 L14 2 L16 0 L18 3 L20 1 L22 4 L24 2 L24 62 L22 60 L20 63 L18 61 L16 64 L14 61 L12 63 L10 60 L8 64 L6 61 L4 63 L2 60 L0 62 Z' fill='black'/%3E%3C/svg%3E");
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='64' viewBox='0 0 24 64' preserveAspectRatio='none'%3E%3Cpath d='M0 3 L2 1 L4 4 L6 0 L8 3 L10 1 L12 4 L14 2 L16 0 L18 3 L20 1 L22 4 L24 2 L24 62 L22 60 L20 63 L18 61 L16 64 L14 61 L12 63 L10 60 L8 64 L6 61 L4 63 L2 60 L0 62 Z' fill='black'/%3E%3C/svg%3E");
-      -webkit-mask-size: 24px 100%;
-      mask-size: 24px 100%;
+      height: 72px;
+      background-image: url("fita.png");
+      background-size: auto 100%;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 2px rgba(0, 0, 0, 0.35));
       transition: transform 1s cubic-bezier(0.65, 0, 0.25, 1), opacity 0.8s ease;
     }
+
+    .ribbon-left { background-position: right center; }
+    .ribbon-right { background-position: left center; }
 
     .envelope-stage.is-open .ribbon-left {
       transform: translateX(-105%);
@@ -254,19 +253,16 @@
     }
 
     /* Pontas soltas da fita, cruzando atrás do lacre */
-    .ribbon-tail {
+    .ribbon-tails {
       position: absolute;
       top: 50%;
       left: 50%;
-      width: 46px;
-      height: 150px;
-      background: linear-gradient(90deg, #5c1c27 0%, #8a3442 50%, #6a2230 100%);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
-      clip-path: polygon(0 0, 100% 0, 100% 100%, 86% 94%, 72% 100%, 58% 93%, 44% 100%, 30% 94%, 16% 100%, 0 95%);
-      transform-origin: top center;
+      width: 118px;
+      height: auto;
+      transform: translate(-50%, -6px);
+      pointer-events: none;
+      filter: drop-shadow(0 8px 10px rgba(0, 0, 0, 0.45));
     }
-    .ribbon-tail-a { transform: translate(-40%, -4px) rotate(24deg); }
-    .ribbon-tail-b { transform: translate(-60%, -4px) rotate(-30deg); height: 132px; }
 
     .envelope-stage.is-open .seal-container {
       opacity: 0;
@@ -289,8 +285,8 @@
     /* Lacre de cera bordô com relevo H | F (mesmo tom do papel) */
     .wax-seal-btn {
       position: relative;
-      width: 128px;
-      height: 128px;
+      width: 140px;
+      height: 140px;
       border: none;
       padding: 0;
       cursor: pointer;
@@ -298,7 +294,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 3px 2px rgba(40, 8, 14, 0.55)) drop-shadow(0 12px 16px rgba(0, 0, 0, 0.5));
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
       animation: sealBreath 3s ease-in-out infinite;
     }
@@ -317,65 +313,12 @@
       transform: scale(0.96);
     }
 
-    .wax-blob {
-      position: absolute;
-      inset: 0;
+    .wax-seal-img {
       width: 100%;
       height: 100%;
-    }
-
-    /* Disco interno pressionado pelo carimbo */
-    .wax-stamp {
-      position: relative;
-      width: 88px;
-      height: 88px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 38% 30%, #f3e0ad 0%, #cfab64 50%, #9c763a 100%);
-      box-shadow:
-        inset 0 4px 7px rgba(80, 54, 16, 0.55),
-        inset 0 -2px 3px rgba(255, 248, 225, 0.5),
-        0 1px 0 rgba(255, 245, 215, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    /* Anel dourado gravado ao redor do monograma */
-    .wax-stamp::before,
-    .wax-stamp::after {
-      content: "";
-      position: absolute;
-      border-radius: 50%;
+      object-fit: contain;
       pointer-events: none;
-    }
-    .wax-stamp::before {
-      inset: 6px;
-      border: 1.5px solid rgba(110, 78, 28, 0.7);
-      box-shadow: 0 1px 0 rgba(255, 246, 220, 0.7), inset 0 1px 0 rgba(255, 246, 220, 0.5);
-    }
-    .wax-stamp::after {
-      inset: 11px;
-      border: 1px dotted rgba(110, 78, 28, 0.55);
-    }
-
-    .seal-monogram {
-      position: relative;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 2.3rem;
-      font-weight: 600;
-      line-height: 1;
-      display: flex;
-      align-items: center;
-      gap: 0.25rem;
-      color: #7a5823;
-      text-shadow: 0 1px 0 rgba(255, 246, 220, 0.75), 0 -1px 1px rgba(70, 46, 12, 0.45);
-    }
-
-    .seal-divider {
-      width: 1.5px;
-      height: 2rem;
-      background: #7a5823;
-      box-shadow: 1px 0 0 rgba(255, 246, 220, 0.7);
+      user-select: none;
     }
 
     @keyframes sealBreath {
@@ -391,13 +334,13 @@
     /* Raminhos de gipsofila (mosquitinho) */
     .gypsophila-top {
       position: absolute;
-      top: -66px;
+      bottom: 50%;
       left: 50%;
-      transform: translateX(-50%);
-      width: 150px;
-      height: 92px;
+      transform: translate(-46%, 14px) rotate(-8deg);
+      width: 124px;
+      height: auto;
       pointer-events: none;
-      filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.35));
+      filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.4));
     }
 
     /* Conteúdo interno do convite */
@@ -639,52 +582,15 @@
       <!-- Lacre de cera H | F com raminhos de gipsofila -->
       <div class="seal-container px-4 text-center">
         <div class="relative inline-flex items-center justify-center">
-          <!-- SVG de raminhos delicados de gipsofila (mosquitinho) -->
-          <svg class="gypsophila-top" viewBox="0 0 150 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M75 88 C74 62, 62 42, 42 22" stroke="#6c5d49" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M75 88 C76 58, 86 38, 108 18" stroke="#6c5d49" stroke-width="1.3" stroke-linecap="round"/>
-            <path d="M75 88 C75 64, 72 44, 75 14" stroke="#6c5d49" stroke-width="1.2" stroke-linecap="round"/>
-            <path d="M58 46 C50 40, 42 38, 30 40" stroke="#6c5d49" stroke-width="1" stroke-linecap="round"/>
-            <path d="M92 44 C100 36, 110 34, 120 36" stroke="#6c5d49" stroke-width="1" stroke-linecap="round"/>
-            <!-- Flores brancas de gipsofila -->
-            <g fill="#fdfbf7" stroke="#dfd6c7" stroke-width="0.6">
-              <circle cx="42" cy="22" r="4.5"/><circle cx="35" cy="28" r="3.2"/><circle cx="48" cy="18" r="3"/>
-              <circle cx="30" cy="40" r="3.8"/><circle cx="37" cy="43" r="2.8"/>
-              <circle cx="75" cy="14" r="4.8"/><circle cx="67" cy="20" r="3.4"/><circle cx="83" cy="21" r="3.3"/>
-              <circle cx="74" cy="30" r="3"/>
-              <circle cx="108" cy="18" r="4.5"/><circle cx="101" cy="25" r="3.2"/><circle cx="115" cy="24" r="3"/>
-              <circle cx="120" cy="36" r="3.8"/><circle cx="112" cy="40" r="2.7"/>
-              <circle cx="56" cy="32" r="3.1"/><circle cx="94" cy="30" r="3.1"/>
-            </g>
-          </svg>
-
-          <span class="ribbon-tail ribbon-tail-a" aria-hidden="true"></span>
-          <span class="ribbon-tail ribbon-tail-b" aria-hidden="true"></span>
+          <img class="gypsophila-top" src="mosquitinho.png" alt="" aria-hidden="true" width="420" height="548">
+          <img class="ribbon-tails" src="fita-pontas.png" alt="" aria-hidden="true" width="420" height="622">
 
           <button id="open-envelope-btn" type="button" class="wax-seal-btn" aria-label="Toque no lacre para abrir o convite">
-            <svg class="wax-blob" viewBox="0 0 128 128" aria-hidden="true">
-              <defs>
-                <radialGradient id="waxGrad" cx="36%" cy="30%" r="75%">
-                  <stop offset="0%" stop-color="#f7e8bf"/>
-                  <stop offset="35%" stop-color="#d9b874"/>
-                  <stop offset="70%" stop-color="#a7813f"/>
-                  <stop offset="100%" stop-color="#6e5122"/>
-                </radialGradient>
-              </defs>
-              <path fill="url(#waxGrad)" d="M64 3c9 0 13 4 21 5s14 1 19 7 3 11 8 17 11 10 11 19-5 12-4 20 6 14 1 21-11 6-15 12-6 12-14 15-13-1-21 1-13 6-22 5-11-6-18-9-13-3-17-10 0-12-4-19-10-9-11-17 4-12 4-20-6-13-1-20 11-5 16-10 6-12 13-15 12 1 20-1 9-1 14-1z"/>
-              <path fill="none" stroke="rgba(255,248,225,0.55)" stroke-width="1.4" stroke-linecap="round" d="M40 16c-12 6-22 18-25 32"/>
-            </svg>
-            <span class="wax-stamp">
-            <span class="seal-monogram">
-              <span>H</span>
-              <span class="seal-divider"></span>
-              <span>F</span>
-            </span>
-            </span>
+            <img class="wax-seal-img" src="lacre-hf.png" alt="" width="520" height="522" draggable="false">
           </button>
         </div>
 
-        <p class="mt-7 font-serif italic text-gold-light text-lg sm:text-xl tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
+        <p class="mt-28 font-serif italic text-gold-light text-lg sm:text-xl tracking-wide drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)]">
           Toque no lacre para abrir
         </p>
       </div>
